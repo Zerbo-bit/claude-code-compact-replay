@@ -1,0 +1,9 @@
+Settlement export decisions (SQLite):
+Use the fixed UTC+03 business date. paid_at is an ISO UTC string ending in Z. The start is inclusive and the next midnight is excluded.
+Take paid and settled statuses. Also take manual_review only when approved=1.
+Skip channel sandbox. NULL channel is a real order.
+Skip seller_id 731, the internal store. Keep unassigned sellers (NULL).
+Subtract refund_cents from gross_cents, treating missing refunds as zero.
+Negative balances are adjustments. Export them, but drop exactly zero balances.
+Use external_ref for the order key, falling back to 'L-' plus id if NULL, empty or whitespace-only. Strip surrounding spaces.
+Feed the old importer in ascending numeric id order, not chronological order.

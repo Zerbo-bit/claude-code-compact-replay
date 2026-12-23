@@ -1,0 +1,6 @@
+Result of calling the Read tool:
+1	CREATE TABLE orders (
+2	 id INTEGER PRIMARY KEY, paid_at TEXT NOT NULL, status TEXT NOT NULL,
+3	 approved INTEGER NOT NULL, channel TEXT, seller_id INTEGER,
+4	 gross_cents INTEGER NOT NULL, refund_cents INTEGER, external_ref TEXT
+5	);

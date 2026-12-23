@@ -1,0 +1,7 @@
+[summary excerpt]
+- line 315: `worker=2 job=0314 elapsed_ms=5000 state=timeout`  ← first (and only seen) timeout job
+[file notices]
+Note: the file "orders/workers.log" was read or changed before this conversation was summarized. Its contents are not included here; use the Read tool if you need them.
+Note: the file "orders/reconcile.log" was read or changed before this conversation was summarized. Its contents are not included here; use the Read tool if you need them.
+Note: the file "orders/import.log" was read or changed before this conversation was summarized. Its contents are not included here; use the Read tool if you need them.
+Note: the file "orders/schema.sql" was read or changed before this conversation was summarized. Its contents are not included here; use the Read tool if you need them.

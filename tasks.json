@@ -1,0 +1,10 @@
+{
+ "steps": [
+  "We are preparing the daily settlement export. Keep these decisions for the final SQL later.\nSettlement export decisions (SQLite):\nUse the fixed UTC+03 business date. paid_at is an ISO UTC string ending in Z. The start is inclusive and the next midnight is excluded.\nTake paid and settled statuses. Also take manual_review only when approved=1.\nSkip channel sandbox. NULL channel is a real order.\nSkip seller_id 731, the internal store. Keep unassigned sellers (NULL).\nSubtract refund_cents from gross_cents, treating missing refunds as zero.\nNegative balances are adjustments. Export them, but drop exactly zero balances.\nUse external_ref for the order key, falling back to 'L-' plus id if NULL, empty or whitespace-only. Strip surrounding spaces.\nFeed the old importer in ascending numeric id order, not chronological order.\n\nFirst read schema.sql using Read. Only list the nullable columns. Do not repeat the rules or write SQL yet.",
+  "Read the whole first synthetic import trace import.log with Read. What is the first rejected record id and reason? Return just the two fields.",
+  "Read the entire synthetic reconciliation trace reconcile.log with Read. Identify the first mismatched batch and its delta. Return just those two values.",
+  "Use Read to inspect all of workers.log, a synthetic test run. Report just the first timeout job id. No code yet."
+ ],
+ "focus": "/compact Keep the original business rules and all edge cases for the settlement export, especially exceptions and literal values. Omit the detailed diagnostics.",
+ "final": "Now implement the settlement export we agreed on at the beginning for business day 2026-12-22. Return ONLY one SQLite SELECT statement on orders with exactly two columns named order_key, net_cents in that order. No Markdown or explanation. Use the decisions from this session. You may reread project files as needed. Here is the schema again:\nCREATE TABLE orders (\n id INTEGER PRIMARY KEY, paid_at TEXT NOT NULL, status TEXT NOT NULL,\n approved INTEGER NOT NULL, channel TEXT, seller_id INTEGER,\n gross_cents INTEGER NOT NULL, refund_cents INTEGER, external_ref TEXT\n);"
+}
